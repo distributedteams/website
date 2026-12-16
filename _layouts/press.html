@@ -10,7 +10,12 @@ layout: page
 {% assign groups_video = site.data.press.docs | where: "category","video" %}
 {% assign groups_mention = site.data.press.docs | where: "category","mention" %}
 
-<h2>Video</h2><p>
+<h2>Featured in</h2><p>
+{% for item in groups_mention %}
+    <a href="{{ item.url }}">{{ item.title }}</a><br>
+    <em>{{ item.source }}</em><br>
+{% endfor %}
+</p><h2>Video</h2><p>
 {% for item in groups_video %}
     <a href="{{ item.url }}">{{ item.title }}</a><br>
     <em>{{ item.source }}</em><br>
@@ -22,11 +27,6 @@ layout: page
 {% endfor %}
 </p><h2>Articles</h2><p>
 {% for item in groups_written %}
-    <a href="{{ item.url }}">{{ item.title }}</a><br>
-    <em>{{ item.source }}</em><br>
-{% endfor %}
-</p><h2>Featured in</h2><p>
-{% for item in groups_mention %}
     <a href="{{ item.url }}">{{ item.title }}</a><br>
     <em>{{ item.source }}</em><br>
 {% endfor %}
